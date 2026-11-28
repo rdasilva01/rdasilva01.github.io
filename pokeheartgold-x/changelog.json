@@ -1,6 +1,13 @@
 {
  "versions": [
   {
+   "commit": "1047d5258",
+   "date": "2026-11-28",
+   "order": 103,
+   "version": "1.3",
+   "id": "1.3"
+  },
+  {
    "commit": "cf318b540",
    "date": "2026-11-23",
    "order": 102,
@@ -191,6 +198,51 @@
    "text": "Android: after a crash, the next start offers to share a report of what was happening.",
    "version": "1.2",
    "id": "c020"
+  },
+  {
+   "commit": "1f0276786",
+   "date": "2026-11-23",
+   "kind": "fixed",
+   "order": 1,
+   "text": "A crash on phones the first time Kurt is given Apricorns, after Slowpoke Well (his Apricorn Box asked for a list of some 30 000 items).",
+   "version": "1.3",
+   "id": "c021"
+  },
+  {
+   "commit": "6b06c851d",
+   "date": "2026-11-23",
+   "kind": "fixed",
+   "order": 2,
+   "text": "Circle Push's computer players misreading the bonus zones on phones and the 64-bit PC version (which could crash it).",
+   "version": "1.3",
+   "id": "c022"
+  },
+  {
+   "commit": "dc550655d",
+   "date": "2026-11-23",
+   "kind": "fixed",
+   "order": 3,
+   "text": "Battles' openings crawling on slow phones: the screen effect before a battle reset the game's clock every frame, and one of its timers then woke the game dozens of times a frame.",
+   "version": "1.3",
+   "id": "c023"
+  },
+  {
+   "commit": "715195cef",
+   "date": "2026-11-23",
+   "kind": "fixed",
+   "order": 4,
+   "text": "Lag on slow phones during the effects that change every screen line: the wipes before a battle and the poison wave while walking.",
+   "version": "1.3",
+   "id": "c024"
+  },
+  {
+   "commit": "3b846b129",
+   "date": "2026-11-28",
+   "kind": "added",
+   "order": 5,
+   "text": "Controllers, on PC and phones: the DS's buttons on the controller's buttons of the same names, the D-pad or the left stick to walk, the right trigger held to fast-forward, the left trigger held to see the other DS screen, and the right stick's click for the MENU. The MENU's new CONTROLLER page (shown with one plugged in) gives any action another button, or puts them all back.",
+   "version": "1.3",
+   "id": "c025"
   }
  ]
 }
