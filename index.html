@@ -24,6 +24,7 @@
   --black: #2b3442;
   --black-done: #184f95;
   --black-matched: #86b6ef;
+  --rpglite: #8b4fb8;
   --done: #23804a;
   --display: "Pixelify Sans", "Courier New", monospace;
   --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
@@ -34,7 +35,7 @@
     --bg: #10141a; --panel: #19202a; --ink: #e5e9ef; --muted: #9aa5b4; --line: #2b3440; --frame: #080b0f;
     --accent: #5cc4f0; --accent-soft: #16303f;
     --firered: #ff6b5c; --heartgold: #e7b84a; --done: #63d08b;
-    --black: #c6cfdb; --black-done: #6da7ec; --black-matched: #1c5cab;
+    --black: #c6cfdb; --black-done: #6da7ec; --black-matched: #1c5cab; --rpglite: #c9a2f0;
     color-scheme: dark;
   }
 }
@@ -42,7 +43,7 @@
   --bg: #10141a; --panel: #19202a; --ink: #e5e9ef; --muted: #9aa5b4; --line: #2b3440; --frame: #080b0f;
   --accent: #5cc4f0; --accent-soft: #16303f;
   --firered: #ff6b5c; --heartgold: #e7b84a; --done: #63d08b;
-    --black: #c6cfdb; --black-done: #6da7ec; --black-matched: #1c5cab;
+    --black: #c6cfdb; --black-done: #6da7ec; --black-matched: #1c5cab; --rpglite: #c9a2f0;
   color-scheme: dark;
 }
 body {
@@ -164,6 +165,8 @@ a.player:hover .play { background: var(--accent); }
 .project.firered { --c: var(--firered); }
 .project.heartgold { --c: var(--heartgold); }
 .project.black { --c: var(--black); }
+.project.rpglite { --c: var(--rpglite); }
+.project.rpglite .shots img { image-rendering: auto; }
 /* pokeblack's picture: its modules as squares, coloured by how much is matching C (drawn from its data) */
 .minimap { display: flex; flex-wrap: wrap; gap: 3px; align-content: center; align-items: flex-end; height: 168px; overflow: hidden; padding: 8px; box-sizing: border-box; background: var(--frame); border-radius: 4px; }
 .minimap i { display: block; border-radius: 2px; }
@@ -426,7 +429,7 @@ footer a { color: inherit; }
     <div class="part-head">
       <h2 class="part-title" id="projects">Personal projects</h2>
       <p>Pokémon games ported to run natively, with things the originals never had, and one being decompiled so it can
-      be.</p>
+      be; and an RPG of my own, on its own engine.</p>
     </div>
     <div class="projects">
       <article class="project firered">
@@ -461,6 +464,16 @@ footer a { color: inherit; }
         game byte for byte; then a port like the other two.</p>
         <div class="stat" id="black-stat"></div>
         <a class="go" href="pokeblack/">The progress, part by part →</a>
+      </article>
+      <article class="project rpglite">
+        <div class="shots"><img src="rpglite/img/town-night.jpg" alt="A cobbled town street at night in rpglite: glowing windows, a street lamp and chimney smoke" width="1600" height="900" loading="lazy"></div>
+        <h3>rpglite</h3>
+        <div class="what">My own RPG · C++ engine · Windows</div>
+        <p>A 3D action RPG on an engine of its own, where everything is generated: an endless world with towns and
+        villagers, animals and monsters, real-time combos, gathering, crafting up a ladder of metals, and trading, all
+        drawn from code in a pastel pixel style.</p>
+        <a class="go" href="rpglite/">Screenshots and videos →</a>
+        <a class="go" href="https://github.com/rdasilva01/rpglite">The source on GitHub →</a>
       </article>
     </div>
   </section>

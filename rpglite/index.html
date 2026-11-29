@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rpglite</title>
+<meta name="description" content="rpglite: a 3D action RPG on its own small C++ engine, with an endless procedural world, towns and villagers, creatures, real-time combos, gathering, tiered crafting and trading, all drawn from code in a pastel pixel style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; what it is, the game in motion, the world, playing it, then how it's made */
+:root {
+  --bg: #f3f1f6;
+  --panel: #ffffff;
+  --ink: #1b1824;
+  --muted: #5e5a6b;
+  --line: #dcd7e4;
+  --accent: #8b4fb8;
+  --frame: #1f1b27;
+  --display: "Pixelify Sans", "Courier New", monospace;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131119; --panel: #1c1924; --ink: #ebe8f0; --muted: #a39db1; --line: #2f2a3a; --frame: #09080c;
+    --accent: #c9a2f0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131119; --panel: #1c1924; --ink: #ebe8f0; --muted: #a39db1; --line: #2f2a3a; --frame: #09080c;
+  --accent: #c9a2f0;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 36px 64px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header { display: grid; gap: 14px; }
+.eyebrow { font: 500 12.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow a { color: inherit; text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 8vw, 72px); line-height: 1; color: var(--accent); }
+.lede { font-size: 19px; max-width: 72ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.links a { font-weight: 700; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+.part { display: grid; gap: 16px; }
+.part-head { display: grid; gap: 6px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.1; }
+.part-head p { color: var(--muted); max-width: 80ch; }
+
+figure { margin: 0; display: grid; gap: 6px; min-width: 0; align-content: start; }
+figure img, figure video { display: block; width: 100%; height: auto; background: var(--frame); border-radius: 6px; }
+figcaption { font-size: 14.5px; font-weight: 600; }
+figcaption span { display: block; font-weight: 400; color: var(--muted); }
+.hero img { border-radius: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px 16px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
+.wide { grid-column: 1 / -1; }
+
+.made { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.made li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 12px 14px; }
+.made b { display: block; }
+.made li span { color: var(--muted); font-size: 15px; }
+
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+footer a { color: inherit; }
+
+@media (max-width: 560px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><a href="../">← rdasilva01</a> · Personal projects</div>
+    <h1>rpglite</h1>
+    <p class="lede">A 3D action RPG on a small engine of its own. The whole world is generated: endless hills, forests
+    and shores, woodcutters' huts, villages and walled towns full of villagers, animals and monsters, and every texture,
+    drawn from code in a pixelated pastel style. There isn't a single image file in it.</p>
+    <div class="links">
+      <a href="https://github.com/rdasilva01/rpglite">The source on GitHub →</a>
+    </div>
+    <figure class="hero">
+      <img src="img/town-night.jpg" alt="A cobbled town street at night: glowing windows, a street lamp lighting the stones, chimney smoke, the player walking toward the fountain" width="1600" height="900">
+    </figure>
+  </header>
+
+  <section class="part" aria-labelledby="motion">
+    <div class="part-head">
+      <h2 id="motion">In motion</h2>
+      <p>Round, outlined characters with bending joints and feet that stay planted on the ground: a relaxed walk, and a
+      run that leans in with the arms swept back while the sword stays pointed ahead.</p>
+    </div>
+    <div class="pair">
+      <figure>
+        <video autoplay loop muted playsinline poster="img/walk.jpg" width="760" height="600"><source src="video/walk.mp4" type="video/mp4"></video>
+        <figcaption>Walking</figcaption>
+      </figure>
+      <figure>
+        <video autoplay loop muted playsinline poster="img/run.jpg" width="760" height="600"><source src="video/run.mp4" type="video/mp4"></video>
+        <figcaption>Running with a sword</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="world">
+    <div class="part-head">
+      <h2 id="world">The world</h2>
+      <p>Everything is a pure function of the world seed, so the same seed always grows the same land, towns and
+      people, and chunks stream in and out around the player with no edge to the map.</p>
+    </div>
+    <div class="grid">
+      <figure>
+        <img src="img/town-above.jpg" alt="A walled town from above, ringed by blossom trees, its plaza in the middle" width="1600" height="900" loading="lazy">
+        <figcaption>A walled town <span>Houses, shops, a tavern, a market and its plaza, laid out from the seed</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/times-of-day.jpg" alt="The same meadow at dawn, noon, dusk and night" width="1600" height="900" loading="lazy">
+        <figcaption>A day in 24 minutes <span>Dawn, noon, dusk and night, with rain now and then</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/sunset.jpg" alt="The sun setting over a lake, glints on the water, trees along the shore" width="1600" height="900" loading="lazy">
+        <figcaption>Living water <span>Swells, foam on the shore and glints of the sun and moon</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/characters.jpg" alt="Every race, class and villager role standing in rows" width="1600" height="882" loading="lazy">
+        <figcaption>Races, classes and villagers <span>Each figure assembled from data: race, outfit and hair</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/bestiary.jpg" alt="Every animal and monster species standing in rows, with their color variants" width="1600" height="900" loading="lazy">
+        <figcaption>Animals and monsters <span>Herds, flocks and packs, each species with its own temper</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="playing">
+    <div class="part-head">
+      <h2 id="playing">Playing it</h2>
+      <p>Real-time fights with light and heavy combos, gathering with tools, crafting up a ladder of metals, and
+      selling what you make in the towns.</p>
+    </div>
+    <div class="grid">
+      <figure class="wide">
+        <img src="img/finishers.jpg" alt="Six combo finishers: Skyfall, Executioner, Earthshaker, Home Run, Comet Leap and Shadow Step" width="1500" height="876" loading="lazy">
+        <figcaption>Combo finishers <span>Three-hit chains of light and heavy attacks, different for every weapon</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/tree-falling.jpg" alt="A tree toppling after the last axe blow, Woodcutting leveling up" width="1600" height="900" loading="lazy">
+        <figcaption>Felling a tree <span>Skills level up as you gather and fight</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/anvil.jpg" alt="The anvil's crafting window, the Iron Sword still locked behind Smithing 13" width="1600" height="900" loading="lazy">
+        <figcaption>The anvil <span>Higher tiers wait for higher Smithing</span></figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/ore-tiers.jpg" alt="Five ore deposits side by side: copper, iron, silver, gold and moonstone" width="1600" height="247" loading="lazy">
+        <figcaption>Five tiers of ore <span>Copper, iron, silver, gold and moonstone, higher and rarer in the mountains</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/camp.jpg" alt="A campfire and a workbench placed by a lake at dusk" width="1600" height="900" loading="lazy">
+        <figcaption>Your own camp <span>Place a workbench, campfire, furnace and anvil anywhere</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/smith.jpg" alt="Trading with a town's smith: tools, blades and ingots with their prices" width="1600" height="900" loading="lazy">
+        <figcaption>Trading <span>Shops restock every morning and close at night</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="made">
+    <div class="part-head">
+      <h2 id="made">How it's made</h2>
+    </div>
+    <ul class="made">
+      <li><b>Its own engine</b><span>C++20, OpenGL 3.3 and SDL3, with its own math, mesh building, skinning, particles and UI.</span></li>
+      <li><b>No image files</b><span>Every texture is baked at startup from small patterns and one shared palette.</span></li>
+      <li><b>Data-driven</b><span>Items, creatures, weapons and their combos, recipes, shops and dialogue live in text files that reload while playing.</span></li>
+      <li><b>Deterministic</b><span>Generation hashes the seed and coordinates, so tests pin exact worlds.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>rpglite is a personal project, still growing. <a href="https://github.com/rdasilva01/rpglite">Source on GitHub</a>.</p>
+  </footer>
+</div>
+
+</body>
+</html>
