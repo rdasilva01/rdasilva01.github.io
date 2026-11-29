@@ -1,6 +1,13 @@
 {
  "versions": [
   {
+   "commit": "7e8a1ce33",
+   "date": "2026-11-29",
+   "order": 103.2,
+   "version": "1.3.2",
+   "id": "1.3.2"
+  },
+  {
    "commit": "ffa786894",
    "date": "2026-11-29",
    "order": 103.1,
@@ -259,6 +266,42 @@
    "text": "The move tutors refused Pokémon that can learn their moves: Ilex Forest's Headbutt tutor said no to Cyndaquil and others, and the Battle Frontier's tutors showed the wrong moves.",
    "version": "1.3.1",
    "id": "c026"
+  },
+  {
+   "commit": "857dfd4e1",
+   "date": "2026-11-29",
+   "kind": "fixed",
+   "order": 1,
+   "text": "A Battle Frontier tutor's move list with exactly 12 moves (Mew at the top-left tutor) had a third page with no NEXT button: only QUIT got out of it.",
+   "version": "1.3.2",
+   "id": "c027"
+  },
+  {
+   "commit": "bea35e2e7",
+   "date": "2026-11-29",
+   "kind": "fixed",
+   "order": 2,
+   "text": "Phones: touching an empty slot in the party menu, then pressing a button, crashed the game. Touching an empty slot while switching Pokémon could also swap the wrong pair. Both taps now do nothing, as on the DS.",
+   "version": "1.3.2",
+   "id": "c028"
+  },
+  {
+   "commit": "703f8b283",
+   "date": "2026-11-29",
+   "kind": "fixed",
+   "order": 3,
+   "text": "Trainers whose Pokémon know Weather Ball judged its type at random when there was no rain, sand, sun or hail, which could make them pick odd moves or switches.",
+   "version": "1.3.2",
+   "id": "c029"
+  },
+  {
+   "commit": "7b1de4f53",
+   "date": "2026-11-29",
+   "kind": "fixed",
+   "order": 4,
+   "text": "A few rare spots where the game read values that were never set (some move animations, the battle menu, people's animations on the map) now always do what the DS did, whatever the build.",
+   "version": "1.3.2",
+   "id": "c030"
   }
  ]
 }
