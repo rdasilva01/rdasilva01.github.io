@@ -1,6 +1,13 @@
 {
  "versions": [
   {
+   "commit": "ffa786894",
+   "date": "2026-11-29",
+   "order": 103.1,
+   "version": "1.3.1",
+   "id": "1.3.1"
+  },
+  {
    "commit": "1047d5258",
    "date": "2026-11-28",
    "order": 103,
@@ -243,6 +250,15 @@
    "text": "Controllers, on PC and phones: the DS's buttons on the controller's buttons of the same names, the D-pad or the left stick to walk, the right trigger held to fast-forward, the left trigger held to see the other DS screen, and the right stick's click for the MENU. The MENU's new CONTROLLER page (shown with one plugged in) gives any action another button, or puts them all back.",
    "version": "1.3",
    "id": "c025"
+  },
+  {
+   "commit": "4326cc24a",
+   "date": "2026-11-29",
+   "kind": "fixed",
+   "order": 1,
+   "text": "The move tutors refused Pokémon that can learn their moves: Ilex Forest's Headbutt tutor said no to Cyndaquil and others, and the Battle Frontier's tutors showed the wrong moves.",
+   "version": "1.3.1",
+   "id": "c026"
   }
  ]
 }
