@@ -1,6 +1,13 @@
 {
  "versions": [
   {
+   "commit": "6c6330bbe",
+   "date": "2026-12-07",
+   "order": 104,
+   "version": "1.4",
+   "id": "1.4"
+  },
+  {
    "commit": "7e8a1ce33",
    "date": "2026-11-29",
    "order": 103.2,
@@ -302,6 +309,213 @@
    "text": "A few rare spots where the game read values that were never set (some move animations, the battle menu, people's animations on the map) now always do what the DS did, whatever the build.",
    "version": "1.3.2",
    "id": "c030"
+  },
+  {
+   "commit": "6c0e6fca6",
+   "date": "2026-12-06",
+   "kind": "added",
+   "order": 1,
+   "text": "Savestates, on PC and phones: F5 (MENU › SAVESTATES) keeps the whole game as it is in one of nine slots, each shown with its picture and time, and puts it back whenever you like. On a keyboard, Shift+1-9 saves in a slot and Ctrl+Shift+1-9 loads it without opening the window.",
+   "version": "1.4",
+   "id": "c031"
+  },
+  {
+   "commit": "6c0e6fca6",
+   "date": "2026-12-06",
+   "kind": "added",
+   "order": 2,
+   "text": "Resume where you left off (MENU › RESUME AT START, on at first): closing the program, or Android ending the app while it's in the background, no longer loses what wasn't saved. The next start shows that moment and asks whether to go on from it or start anew.",
+   "version": "1.4",
+   "id": "c032"
+  },
+  {
+   "commit": "4a8f0b26d",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 3,
+   "text": "The save as a file (MENU › SAVE FILE): EXPORT A COPY writes the save wherever the system's file picker says, and IMPORT A SAVE takes one in its place, to carry a game between the phone, the PC and a DS emulator (it's the 512 KB file they all use). An import is checked first, keeps the old save beside the new one, and starts the game again.",
+   "version": "1.4",
+   "id": "c033"
+  },
+  {
+   "commit": "a7d212351",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 4,
+   "text": "The Pokémon editor (F8, MENU › POKEMON EDITOR), on PC and phones: the party's IVs, EVs and natures changed on the spot, with each stat worked out again as you go. A new nature keeps the Pokémon's gender, ability and whether it's Shiny.",
+   "version": "1.4",
+   "id": "c034"
+  },
+  {
+   "commit": "bb8030039",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 5,
+   "text": "The summary's SKILLS page marks the stat a nature raises with a red arrow and the one it lowers with a blue one, and X (or a touch on the page's name) goes from the stats to the IVs, the EVs and back.",
+   "version": "1.4",
+   "id": "c035"
+  },
+  {
+   "commit": "b0320c450",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 6,
+   "text": "EXTRAS in the MENU: optional changes to the game, each switched on or off there and kept with your settings.",
+   "version": "1.4",
+   "id": "c036"
+  },
+  {
+   "commit": "b0320c450",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 7,
+   "text": "Extra: Text. Messages appear at once, always or only while B is held, in the field and in battles.",
+   "version": "1.4",
+   "id": "c037"
+  },
+  {
+   "commit": "0c4ca60fe",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 8,
+   "text": "Extra: Always run. The player runs without B, and holding B walks.",
+   "version": "1.4",
+   "id": "c038"
+  },
+  {
+   "commit": "b0320c450",
+   "date": "2026-12-07",
+   "kind": "changed",
+   "order": 9,
+   "text": "The MENU's list moves its rows closer and scrolls when it has more entries than fit the screen.",
+   "version": "1.4",
+   "id": "c039"
+  },
+  {
+   "commit": "30e5e90e1",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 10,
+   "text": "Extra: Reusable TMs. With it on, teaching a TM doesn't use it up: it stays in the bag, like an HM.",
+   "version": "1.4",
+   "id": "c040"
+  },
+  {
+   "commit": "1bfbb5f62",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 11,
+   "text": "A debug menu (F3, or MENU > DEBUG MENU): teleport to any place by name, add any Pokémon, start a wild or trainer battle, give items, heal, open the PC, all badges, money, coins, Battle Points, the National Pokédex, and switches for no wild Pokémon, walking through walls, trainers ignoring you, an invincible party and foes fainting in one hit.",
+   "version": "1.4",
+   "id": "c041"
+  },
+  {
+   "commit": "64ff605e6",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 12,
+   "text": "The changelog in the game itself (MENU > CHANGELOG): what each version brought, newest first.",
+   "version": "1.4",
+   "id": "c042"
+  },
+  {
+   "commit": "8b9e37541",
+   "date": "2026-12-07",
+   "kind": "fixed",
+   "order": 13,
+   "text": "On phones and the 64-bit PC build, the game closed when walking into Silph Co. in Saffron City.",
+   "version": "1.4",
+   "id": "c043"
+  },
+  {
+   "commit": "40bad5813",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 14,
+   "text": "Extra: Trade evolutions (by trading at first). Set to On level up, Kadabra, Machoke, Graveler and Haunter evolve from level 37, and the Pokémon that need an item for their trade evolve on any level up while holding it. A battle or a Rare Candy both count, an Everstone stops it, and stopping it with B keeps the item.",
+   "version": "1.4",
+   "id": "c044"
+  },
+  {
+   "commit": "2d92e5120",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 15,
+   "text": "Extra: Fairy type (on at first). Clefairy, Togepi, Marill, Gardevoir and sixteen more are Fairy as in X/Y, as are Charm, Sweet Kiss and Moonlight, with X/Y's matchups (Dragon moves don't affect a Fairy; Poison and Steel hit it hard) and a FAIRY icon wherever types are shown. Off, every type is the game's own.",
+   "version": "1.4",
+   "id": "c045"
+  },
+  {
+   "commit": "0f274f0e9",
+   "date": "2026-12-07",
+   "kind": "fixed",
+   "order": 16,
+   "text": "On phones and the 64-bit PC build, the game closed when Blackthorn's Move Tutor opened his list of moves to remember.",
+   "version": "1.4",
+   "id": "c046"
+  },
+  {
+   "commit": "684a7f791",
+   "date": "2026-12-07",
+   "kind": "fixed",
+   "order": 17,
+   "text": "On phones and the 64-bit PC build, the PC Box's cursor didn't move with the D-pad, and its box arrows and PARTY PKMN button did nothing, when moving Pokémon or items or withdrawing; in a battle, the cursor stayed on the first move when choosing which move an Ether restores.",
+   "version": "1.4",
+   "id": "c047"
+  },
+  {
+   "commit": "093a57ab1",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 18,
+   "text": "The DexNav (F7, MENU › DEXNAV), on PC and phones: the wild Pokémon of the place you're in, by how they're met (grass, surfing, each rod, Rock Smash, Headbutt trees, roaming) and by time of day, with their levels and chances and whether you've seen or caught them. Swarms and the radio's Hoenn and Sinnoh sounds are counted in, and the Safari Zone and the Bug-Catching Contest show their own lists.",
+   "version": "1.4",
+   "id": "c048"
+  },
+  {
+   "commit": "f27da40a5",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 19,
+   "text": "Extra: DexNav search (on at first). Pick a Pokémon you've seen in the DexNav and press A to look for it; R on the map looks again, or stops. It hides nearby in shaking grass, cave dust or a ripple on the water: walk onto it within 15 seconds, without running or cycling close to it. Each time you find a species the DexNav tells you more about the next one before the battle (its move, ability, held item, perfect IVs), and it's likelier to have an egg move, perfect IVs, a held item, or to be Shiny. Finding them one after another makes a chain with higher levels.",
+   "version": "1.4",
+   "id": "c049"
+  },
+  {
+   "commit": "c598d8c8d",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 20,
+   "text": "Extra: Remember and forget moves (on at first). MOVES in a Pokémon's menu, anywhere: REMEMBER teaches again a move it could have learned by level, for free, and FORGET drops one, never its last.",
+   "version": "1.4",
+   "id": "c050"
+  },
+  {
+   "commit": "c598d8c8d",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 21,
+   "text": "Extra: Rename Pokémon (on at first). NAME in a Pokémon's menu, anywhere, opens the naming screen for any Pokémon of the party.",
+   "version": "1.4",
+   "id": "c051"
+  },
+  {
+   "commit": "2336d7095",
+   "date": "2026-12-07",
+   "kind": "fixed",
+   "order": 22,
+   "text": "One screen: in the Move Relearner, a move chosen by touch can be taught with its TEACH button; the LEARNED MOVES tab lay over it, so only A taught it.",
+   "version": "1.4",
+   "id": "c052"
+  },
+  {
+   "commit": "08f990b21",
+   "date": "2026-12-07",
+   "kind": "added",
+   "order": 23,
+   "text": "Extra: Full Pokédex data (on at first). SELECT on a Pokémon in the Pokédex (or a tap on DATA on its page) opens a window with its base stats, abilities, EV yield, catch rate, egg groups, hatching steps and held items; its whole evolution family and how each one evolves; and every move it learns by level, by TM and HM, from the tutors and from an egg. The evolution page says which evolutions can't happen in HeartGold, and shows the Trade evolutions extra's rule when it's on.",
+   "version": "1.4",
+   "id": "c053"
   }
  ]
 }
